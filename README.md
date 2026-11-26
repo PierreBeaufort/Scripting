@@ -1,4 +1,19 @@
-# Scripting complementaire d'audit utilisateur
+# Scripting bilan
+
+## Tâches à automatiser :
+* Sauvegarde de connexions et heure dans un dossier log
+* Monitoring de connexions suivant l'heure
+* Backup régulier des fichiers
+Langage utilisé :
+* Bash, fichiers .sh
+
+##Structure du Repository
+
+## monitoring_disque.sh »
+* Affiche l’espace disque
+* Alerte si un seuil critique est atteint.
+* Log les alertes dans un fichier ?
+
 
 ## Objectifs : liste des connexions actives, alertes sur connexions root hors plage horaire
 
