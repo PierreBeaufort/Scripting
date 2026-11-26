@@ -15,7 +15,7 @@ USAGE=$(df -h / | awk 'NR==2 {print $5}' | sed 's/%//')
 #Else simply echo disc usage
 if [ "$USAGE" -ge "$THRESHOLD" ]; then
 	echo "Warning: Disk usage is at ${USAGE}% on $(hostname)"
-	echo "$(date) | Warning: Disk usage is at ${USAGE}% on $(hostname), threshold was set to ${THRESHOLD}%" >> disc.log
+	echo "$(date) | Warning: Disk usage is at ${USAGE}% on $(hostname), threshold was set to ${THRESHOLD}%" >> logs/disc.log
 else
 	echo "Disk usage is at ${USAGE}% on $(hostname)"
 fi
