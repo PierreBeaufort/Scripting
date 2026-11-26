@@ -7,14 +7,14 @@
 Langage utilisé :
 * Bash, fichiers .sh
 
-##Structure du Repository
+## Structure du Repository
 
-## monitoring_disque.sh »
-* Script Bash
-* Affiche l’espace disque
+## monitoring_disque.sh
+* Script Bash.
+* Affiche l’espace disque.
 * Alerte si un seuil critique est atteint.
-* Log les alertes dans un fichier ?
-* Testé en mettant la limite à 0% d'utilisation
+* Log les alertes dans le fichier disc.log.
+* Testé en mettant la limite à 0% d'utilisation.
 
 ## Objectifs : liste des connexions actives, alertes sur connexions root hors plage horaire
 
