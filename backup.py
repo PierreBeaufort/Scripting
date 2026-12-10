@@ -21,7 +21,9 @@ def backup_files(source_dir, backup_dir):
         
         print(f"Backup successful! Files have been copied to {backup_folder}")
     
+    #Handle errors:
     except shutil.Error as e:
         print(f"Error: {e}")
+	print("email: backup.py has failed at {current_time} for {backup_folder}: Error: {e}")
 
 backup_files(source_dir,backup_dir)
