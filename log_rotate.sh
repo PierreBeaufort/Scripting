@@ -2,22 +2,26 @@
 
 # Configuration
 LOG_DIR="logs"
-MAX_SIZE=1000000  # 10MB
-RETENTION_DAYS=0
+MAX_SIZE=1000000
+DAYS_LIMIT=30
 
-# Vérification taille fichier
+# Backup for safety
+python3 backup.py
+
+# File size check
 for file in $LOG_DIR/*; do
 CURRENT_SIZE=$(stat -f%z "$file" 2>/dev/null || stat -c%s "$file" 2>/dev/null)
 if [ "$CURRENT_SIZE" -gt "$MAX_SIZE" ]; then
 	echo "Size difference met for $file: ($CURRENT_SIZE/$MAX_SIZE octets), deleting file..."
-	echo "Backing up logs..."
-	python3 backup.py
 	rm $file
 	echo "File $file has been removed successfully."
 fi
 done
 
-# Nettoyage des anciennes archives
-find "$LOG_DIR" -name "*.log" -mtime +$RETENTION_DAYS -delete
+# Deleting files older than the days limit
+find "$LOG_DIR" -type f -name "*.log" -mtime +"$DAYS_LIMIT" -delete
 
-echo "Rotation effectuée avec succès."
+#Test for files older than 1 minute
+#find "$LOG_DIR" -type f -name "*.log" -mmin +1 -delete
+
+echo "Rotation success."
